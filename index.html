@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ROX Gaming Centre - Choolaimedu's premium gaming lounge featuring PS5, PS2, turf interiors, cloud lighting, and a signature pink-black aesthetic.">
+  <title>ROX Gaming Centre | Where Gaming Meets Royalty</title>
+  
+  <link rel="stylesheet" href="styles.css">
+  
+  <!-- FontAwesome for standard icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- ==========================================================================
+       VERTICAL DOT NAVIGATION
+       ========================================================================== -->
+  <nav class="dot-nav" id="dot-nav" aria-label="Section navigation">
+    <button class="dot-nav__dot active" data-section="apex-hero" aria-label="Welcome">
+      <span class="dot-nav__tooltip">Welcome</span>
+    </button>
+    <button class="dot-nav__dot" data-section="hero" aria-label="Lounge Specs">
+      <span class="dot-nav__tooltip">Lounge Specs</span>
+    </button>
+    <button class="dot-nav__dot" data-section="about" aria-label="The Lounge">
+      <span class="dot-nav__tooltip">The Lounge</span>
+    </button>
+    <button class="dot-nav__dot" data-section="consoles" aria-label="Consoles">
+      <span class="dot-nav__tooltip">Consoles</span>
+    </button>
+    <button class="dot-nav__dot" data-section="games" aria-label="Games Library">
+      <span class="dot-nav__tooltip">Games Library</span>
+    </button>
+    <button class="dot-nav__dot" data-section="rates-card" aria-label="Official Rates">
+      <span class="dot-nav__tooltip">Official Rates</span>
+    </button>
+    <button class="dot-nav__dot" data-section="pricing" aria-label="Calculator">
+      <span class="dot-nav__tooltip">Calculator</span>
+    </button>
+    <button class="dot-nav__dot" data-section="ratings" aria-label="Player Ratings">
+      <span class="dot-nav__tooltip">Player Ratings</span>
+    </button>
+    <button class="dot-nav__dot" data-section="find-us" aria-label="Find Us">
+      <span class="dot-nav__tooltip">Find Us</span>
+    </button>
+  </nav>
+
+  <!-- ==========================================================================
+       STICKY BOOKING BAR (PULSING CTA)
+       ========================================================================== -->
+  <div class="booking-bar" id="booking-bar">
+    <a href="booking.html" class="booking-bar__btn">
+      <span class="booking-bar__pulse"></span>
+      <span>🎮 Book Your Arena Now</span>
+      <i class="fa-solid fa-chevron-right"></i>
+    </a>
+  </div>
+
+  <!-- ==========================================================================
+       FLOATING HEADER
+       ========================================================================== -->
+  <header class="app-header" id="app-header">
+    <!-- Brand / Logo -->
+    <a href="#apex-hero" class="logo-container">
+      <div class="logo-circle">
+        <!-- Official Logo SVG: Chess Knight with a Lion Head -->
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <!-- Outer Circle Border inside circular container -->
+          <circle cx="50" cy="50" r="46" fill="none" stroke="#000000" stroke-width="4"/>
+          <!-- Pedestal of Chess Piece -->
+          <path d="M28 80 C 28 78, 32 76, 40 76 L 60 76 C 68 76, 72 78, 72 80 L 72 84 L 28 84 Z" fill="#000000"/>
+          <path d="M34 76 L 66 76 L 62 70 L 38 70 Z" fill="#000000"/>
+          <!-- Chess Knight Pedestal Middle Rings -->
+          <path d="M42 70 L 58 70 L 58 66 L 42 66 Z M40 66 L 60 66 L 60 63 L 40 63 Z" fill="#000000"/>
+          <!-- Lion-Knight Head and Mane -->
+          <!-- Mane spiky details flowing backward to the left -->
+          <path d="M38 35 C 32 30, 26 40, 26 48 C 26 56, 30 63, 38 63 
+                   C 36 60, 35 56, 36 53 C 34 50, 31 46, 32 42 C 34 42, 36 44, 38 46
+                   C 36 38, 38 36, 38 35 Z" fill="#000000"/>
+          <!-- Main Lion Neck and Head Profile facing right -->
+          <path d="M38 63 L 44 63 C 48 63, 50 60, 52 56 
+                   C 54 53, 52 48, 54 45
+                   C 55 46, 56 46, 58 46
+                   C 62 46, 64 42, 64 38
+                   C 64 34, 60 34, 58 35
+                   C 57 32, 54 28, 50 26
+                   C 46 24, 44 26, 42 28
+                   C 40 25, 38 23, 35 25
+                   C 33 26, 34 30, 36 32
+                   C 35 34, 36 36, 38 38
+                   C 39 42, 42 45, 42 50
+                   C 42 56, 38 60, 38 63 Z" fill="#000000"/>
+          <!-- Detailed Mouth, Snout and Jaw -->
+          <path d="M58 35 C 60 35, 62 38, 62 40 C 62 42, 58 42, 57 41 C 55 41, 54 39, 54 38 Z" fill="#000000"/>
+          <!-- Lion Ear -->
+          <path d="M44 28 C 45 25, 48 25, 47 28 Z" fill="#000000"/>
+          <!-- Crown/Knight Crest Detail -->
+          <path d="M47 20 L 50 24 L 44 24 Z" fill="#000000"/>
+        </svg>
+      </div>
+      <!-- Customized SVG Typography for "ROX" in header -->
+      <svg class="rox-brand-svg" viewBox="0 0 160 50" xmlns="http://www.w3.org/2000/svg">
+        <!-- Letter R: Gothic details, flame flourishes and a crown on top-left -->
+        <g id="letter-R">
+          <!-- Vertical spine with gothic flame spikes -->
+          <path d="M25 15 L 25 45 M 25 15 C 22 17, 20 22, 20 24 M 25 25 C 22 27, 19 32, 20 35 M 25 35 C 22 37, 21 42, 22 45" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <!-- Top Crown -->
+          <path d="M21 9 L 23 13 L 25 9 L 27 13 L 29 9 L 28 15 L 22 15 Z" fill="currentColor"/>
+          <!-- Top Loop and Leg -->
+          <path d="M25 15 C 38 15, 38 27, 25 27 M 25 27 L 34 45" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </g>
+        <!-- Letter O: Retro circle with horizontal bars at the bottom -->
+        <g id="letter-O" transform="translate(48, 0)">
+          <!-- Top solid ring half -->
+          <path d="M30 13 A 15 15 0 0 1 45 28" stroke="currentColor" stroke-width="5" fill="none"/>
+          <path d="M15 28 A 15 15 0 0 1 30 13" stroke="currentColor" stroke-width="5" fill="none"/>
+          <!-- Bottom half with horizontal bars -->
+          <line x1="15" y1="28" x2="45" y2="28" stroke="currentColor" stroke-width="4" />
+          <line x1="17" y1="32" x2="43" y2="32" stroke="currentColor" stroke-width="3" />
+          <line x1="19" y1="36" x2="41" y2="36" stroke="currentColor" stroke-width="3" />
+          <line x1="22" y1="40" x2="38" y2="40" stroke="currentColor" stroke-width="3" />
+          <line x1="26" y1="44" x2="34" y2="44" stroke="currentColor" stroke-width="3" />
+        </g>
+        <!-- Letter X: Intersecting bone/blade shapes with curved tips -->
+        <g id="letter-X" transform="translate(102, 0)">
+          <!-- Blade 1: Top-left to bottom-right -->
+          <path d="M18 15 C 23 20, 27 30, 32 45" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+          <path d="M18 15 C 16 12, 12 15, 15 18" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+          <!-- Blade 2: Top-right to bottom-left -->
+          <path d="M32 15 C 27 20, 23 30, 18 45" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+          <path d="M32 15 C 34 12, 38 15, 35 18" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+          <!-- Center Join -->
+          <circle cx="25" cy="30" r="3" fill="currentColor"/>
+        </g>
+      </svg>
+    </a>
+
+    <!-- Navigation Menu -->
+    <nav class="nav-menu" id="nav-menu" aria-label="Main Navigation">
+      <a href="#apex-hero" class="nav-link active">Home</a>
+      <a href="#hero" class="nav-link">Specs</a>
+      <a href="#about" class="nav-link">The Lounge</a>
+      <a href="#consoles" class="nav-link">Consoles</a>
+      <a href="#games" class="nav-link">Games</a>
+      <a href="#rates-card" class="nav-link">Rates</a>
+      <a href="#pricing" class="nav-link">Calculator</a>
+      <a href="#ratings" class="nav-link">Ratings</a>
+      <a href="#find-us" class="nav-link">Find Us</a>
+    </nav>
+
+    <!-- Header Actions -->
+    <div class="header-actions">
+      <!-- Mobile Menu Toggle Button -->
+      <button class="menu-btn" id="menu-btn" aria-label="Toggle Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       APEX CAFE INTRO HERO SECTION (NEW TOP LEVEL FIRST PAGE)
+       ========================================================================== -->
+  <section class="section-apex-hero" id="apex-hero">
+    <!-- Floating background symbols -->
+    <div class="floating-symbol">👾</div>
+    <div class="floating-symbol">🕹️</div>
+    <div class="floating-symbol">🎮</div>
+    <div class="floating-symbol">🎯</div>
+    <div class="floating-symbol">🏆</div>
+    <div class="floating-symbol">💀</div>
+    
+    <div class="apex-badge">
+      <i class="fa-solid fa-fire" style="color: var(--color-maroon);"></i>
+      Now Open in Choolaimedu
+    </div>
+    
+    <div class="apex-title-group">
+      <h1 class="apex-main-title">ROX GAMING</h1>
+      <span class="apex-subtitle">C E N T R E</span>
+    </div>
+    
+    <p class="apex-specs">
+      PS5 & PS2 <span class="apex-spec-divider">•</span> VR Arena <span class="apex-spec-divider">•</span> Turf Lounge <span class="apex-spec-divider">•</span> Snacks & Pantry
+    </p>
+    
+    <div class="apex-buttons">
+      <a href="booking.html" class="btn btn--primary">Book Slot Now 🎮</a>
+      <a href="#hero" class="btn btn--secondary">Explore Arena 🕹️</a>
+    </div>
+    
+    <div class="apex-contact-footer">
+      <div class="apex-contact-item">
+        <i class="fa-solid fa-location-dot" style="color: var(--color-hot-pink);"></i>
+        <span>ROX Gaming Centre, Choolaimedu, Chennai</span>
+      </div>
+      <div class="apex-contact-item">
+        <i class="fa-solid fa-phone" style="color: var(--color-hot-pink);"></i>
+        <span>+91 94441 82275</span>
+      </div>
+    </div>
+    
+    <a href="#hero" class="apex-scroll-down">
+      Scroll Down <i class="fa-solid fa-chevron-down"></i>
+    </a>
+  </section>
+
+  <!-- ==========================================================================
+       HERO SECTION (LOUNGE DETAILS / SECOND PAGE)
+       ========================================================================== -->
+  <section class="section-hero" id="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <!-- Text details -->
+      <div class="hero-text">
+        <div class="hero-text__badge">
+          <span class="badge-pulse"></span>
+          ROX Gaming Lounge Live
+        </div>
+        <h1 class="hero-title">
+          Where Gaming<br>
+          Meets <span class="title-glow">Royalty</span>
+        </h1>
+        <p class="hero-desc">
+          Enter Choolaimedu's most premium gaming arena. Experience state-of-the-art PS5 and PS2 setups, low latency fiber connections, custom ergonomic seating, and our signature neon lounge environment.
+        </p>
+        <div class="hero-actions">
+          <a href="booking.html" class="btn btn--primary">Book Slot Now</a>
+          <a href="#consoles" class="btn btn--secondary">Explore Arena</a>
+        </div>
+      </div>
+
+      <!-- Hero Visuals/Glow -->
+      <div class="hero-visual">
+        <div class="hero-visual__glow"></div>
+        <div class="hero-visual__ring"></div>
+        <div class="hero-visual__ring hero-visual__ring--2"></div>
+        <div class="hero-visual__img-wrapper">
+          <!-- Placeholder console image -->
+          <img src="https://images.unsplash.com/photo-1606813907291-d86efa9b94db?q=80&w=800&auto=format&fit=crop" alt="Premium PS5 Console Setup" class="hero-visual__img" onerror="this.src='https://placehold.co/400x500/0d0d0d/e63970?text=PS5+Setup';">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       ABOUT US (THE PINK/BLACK ZIG-ZAG SHOP ATMOSPHERE)
+       ========================================================================== -->
+  <section class="section-about" id="about">
+    <div class="about-header">
+      <h2 class="section-title">
+        Inside <span class="section-title-accent">The Lounge</span>
+      </h2>
+      <p class="about-desc">
+        Designed from the ground up to mimic our signature Instagram vibe. Experience the perfect merger of our pink and black zig-zag patterned walls, immersive custom cloud lighting, and turf grass interiors.
+      </p>
+    </div>
+
+    <div class="lounge-theme-grid">
+      <!-- Left side: The CSS representation of the zig-zag pattern walls -->
+      <div class="zigzag-panel">
+        <div class="zigzag-pattern"></div>
+        <div class="zigzag-overlay">
+          <h3 class="hero-text__badge" style="margin-bottom: 0.5rem;">Visual Theme</h3>
+          <h4 style="font-family: var(--font-display); font-size: 1.5rem; text-transform: uppercase; margin-bottom: 1rem; color: #fff;">The Zig-Zag Arena</h4>
+          <p style="color: #ddd; font-size: 0.95rem;">A real-world recreation of our lounge walls. High contrast, neon accents, and photo-ready corners designed for content creators and hardcore squad battles alike.</p>
+        </div>
+      </div>
+
+      <!-- Right side: Specifications of the shop -->
+      <div class="lounge-specs">
+        <div class="lounge-spec-card">
+          <span class="lounge-spec-icon">🌈</span>
+          <h4 class="lounge-spec-title">Cloud Lighting</h4>
+          <p class="lounge-spec-desc">Immersive ceiling lighting nodes that transition dynamically to match the color themes of the games you play.</p>
+        </div>
+        <div class="lounge-spec-card">
+          <span class="lounge-spec-icon">🌿</span>
+          <h4 class="lounge-spec-title">Turf Interiors</h4>
+          <p class="lounge-spec-desc">Premium grass-style flooring layout to provide a comfortable, relaxed, and outdoor-lounge feeling indoors.</p>
+        </div>
+        <div class="lounge-spec-card">
+          <span class="lounge-spec-icon">❄️</span>
+          <h4 class="lounge-spec-title">Climate Controlled</h4>
+          <p class="lounge-spec-desc">Dual industrial AC units maintaining an optimal 18°C environment so you stay cool under intense squad shootouts.</p>
+        </div>
+        <div class="lounge-spec-card">
+          <span class="lounge-spec-icon">🍿</span>
+          <h4 class="lounge-spec-title">Refuel Station</h4>
+          <p class="lounge-spec-desc">Fully stocked pantry with ice-cold energy drinks, carbonated juices, hot beverages, and select munchies.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       CONSOLES ARENA
+       ========================================================================== -->
+  <section class="section-consoles" id="consoles">
+    <div class="about-header">
+      <h2 class="section-title">
+        The <span class="section-title-accent">Arena Gear</span>
+      </h2>
+      <p class="about-desc">
+        We house only the latest hardware. Choose your platform and experience true high-refresh rate immersion.
+      </p>
+    </div>
+
+    <div class="consoles-grid">
+      <!-- Console 1: PS5 -->
+      <div class="console-card">
+        <div class="console-glow"></div>
+        <div class="console-header">
+          <span class="console-badge">Sony Platform</span>
+          <h3 class="console-name">PlayStation 5</h3>
+        </div>
+        <p class="console-desc">
+          Experience ultra-high speed SSD loading, deep immersive haptic feedback via DualSense controllers, and crisp HDR gameplay at up to 120 FPS.
+        </p>
+        <div class="console-specs-list">
+          <div class="console-spec-item"><span class="console-spec-bullet">✓</span> Ultra SSD Loading</div>
+          <div class="console-spec-item"><span class="console-spec-bullet">✓</span> DualSense Haptics</div>
+          <div class="console-spec-item"><span class="console-spec-bullet">✓</span> HDR 4K 120Hz Output</div>
+          <div class="console-spec-item"><span class="console-spec-bullet">✓</span> 3D Tempest Audio</div>
+        </div>
+        <div class="console-actions">
+          <a href="#games" class="btn btn--secondary" onclick="filterPlatform('ps5')">Explore Games</a>
+        </div>
+      </div>
+
+      <!-- Console 2: PlayStation 2 -->
+      <div class="console-card">
+        <div class="console-glow"></div>
+        <div class="console-header">
+          <span class="console-badge">Retro Sony Platform</span>
+          <h3 class="console-name">PlayStation 2</h3>
+        </div>
+        <p class="console-desc">
+          The ultimate nostalgia trip. Revisit the best-selling console of all time with classic multiplayer titles, retro CRT vibe, and legendary catalog.
+        </p>
+        <div class="console-specs-list">
+          <div class="console-spec-item"><span class="console-spec-bullet">✓</span> Legendary Game Library</div>
+          <div class="console-spec-item"><span class="console-spec-bullet">✓</span> Retro Couch Multiplayer</div>
+          <div class="console-spec-item"><span class="console-spec-bullet">✓</span> Classic Memory Cards</div>
+          <div class="console-spec-item"><span class="console-spec-bullet">✓</span> Nostalgic CRT Feel</div>
+        </div>
+        <div class="console-actions">
+          <a href="#games" class="btn btn--secondary" onclick="filterPlatform('ps2')">Explore Games</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       GAMES LIBRARY WITH FILTERS
+       ========================================================================== -->
+  <section class="section-games" id="games">
+    <div class="about-header">
+      <h2 class="section-title">
+        The <span class="section-title-accent">Games</span> Library
+      </h2>
+      <p class="about-desc">
+        Browse our catalog of available multiplayer and singleplayer titles. Search by name or filter by console type.
+      </p>
+    </div>
+
+    <!-- Filters and Search -->
+    <div class="games-controls">
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass" style="color: var(--color-soft-pink);"></i>
+        <input type="text" class="search-input" id="game-search" placeholder="Search games by title..." onkeyup="filterGames()">
+      </div>
+      <div class="filter-tabs">
+        <button class="filter-tab active" data-filter="all" onclick="setGameFilter('all')">All Platforms</button>
+        <button class="filter-tab" data-filter="ps5" onclick="setGameFilter('ps5')">PS5</button>
+        <button class="filter-tab" data-filter="ps2" onclick="setGameFilter('ps2')">PS2</button>
+        <button class="filter-tab" data-filter="pc" onclick="setGameFilter('pc')">PC</button>
+        <button class="filter-tab" data-filter="vr" onclick="setGameFilter('vr')">VR Arena</button>
+      </div>
+    </div>
+
+    <!-- Games Grid -->
+    <div class="games-grid" id="games-grid">
+      <!-- Game Cards will be loaded dynamically via script.js -->
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       OFFICIAL RATES TABLE CARD SECTION
+       ========================================================================== -->
+  <section class="section-rates-card" id="rates-card">
+    <div class="rates-table-card">
+      <h2 class="rates-table-title">ROX GAMING</h2>
+      <p class="rates-table-subtitle">Official Price List</p>
+      
+      <div class="rates-table-wrapper">
+        <table class="rates-table">
+          <thead>
+            <tr>
+              <th>Hours</th>
+              <th>1 Member</th>
+              <th>2 Members</th>
+              <th>3 Members</th>
+              <th>4 Members</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1 Hour</td>
+              <td>₹90</td>
+              <td>₹150</td>
+              <td>₹220</td>
+              <td>₹290</td>
+            </tr>
+            <tr>
+              <td>1 ½ Hour</td>
+              <td>₹130</td>
+              <td>₹250</td>
+              <td>₹350</td>
+              <td>₹450</td>
+            </tr>
+            <tr>
+              <td>2 Hour</td>
+              <td>₹170</td>
+              <td>₹300</td>
+              <td>₹430</td>
+              <td>₹560</td>
+            </tr>
+            <tr>
+              <td>2 ½ Hour</td>
+              <td>₹210</td>
+              <td>₹380</td>
+              <td>₹550</td>
+              <td>₹710</td>
+            </tr>
+            <tr>
+              <td>3 Hour</td>
+              <td>₹250</td>
+              <td>₹450</td>
+              <td>₹650</td>
+              <td>₹840</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      
+      <div class="rates-table-footer">
+        <div class="thank-you">Thank U</div>
+        <div class="have-day">Have A Great Day</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       DYNAMIC PRICING CALCULATOR
+       ========================================================================== -->
+  <section class="section-pricing" id="pricing">
+    <div class="about-header">
+      <h2 class="section-title">
+        Hourly <span class="section-title-accent">Rates</span> Calculator
+      </h2>
+      <p class="about-desc">
+        Estimate your gaming session expenses. Choose a console platform, choose your players/controllers, and adjust the slide gauge.
+      </p>
+    </div>
+
+    <div class="pricing-calculator">
+      <!-- Inputs Column -->
+      <div class="calc-inputs">
+        <div class="calc-control-group">
+          <span class="calc-label">1. Choose Platform</span>
+          <div class="pricing-tabs">
+            <button class="pricing-tab active" id="calc-ps5-btn" onclick="setCalcConsole('ps5')">PlayStation 5</button>
+            <button class="pricing-tab" id="calc-ps2-btn" onclick="setCalcConsole('ps2')">PlayStation 2</button>
+          </div>
+        </div>
+
+        <div class="calc-control-group">
+          <span class="calc-label">2. Select Controllers (Players)</span>
+          <div class="calc-controllers-select">
+            <button class="controller-btn" data-value="1" onclick="setCalcControllers(1)">1 Ctrl</button>
+            <button class="controller-btn active" data-value="2" onclick="setCalcControllers(2)">2 Ctrls</button>
+            <button class="controller-btn" data-value="3" onclick="setCalcControllers(3)">3 Ctrls</button>
+            <button class="controller-btn" data-value="4" onclick="setCalcControllers(4)">4 Ctrls</button>
+          </div>
+        </div>
+
+        <div class="calc-control-group">
+          <span class="calc-label">
+            <span>3. Session Duration</span>
+            <span id="duration-val" style="color: var(--color-hot-pink); font-weight: 700;">2 Hours</span>
+          </span>
+          <div class="calc-range-wrapper">
+            <input type="range" class="calc-range" id="session-hours" min="1" max="3" step="0.5" value="2" oninput="updatePricingCalculation()">
+          </div>
+        </div>
+      </div>
+
+      <!-- Output Column -->
+      <div class="calc-output">
+        <div class="calc-output__price-label">Estimated Total</div>
+        <div class="calc-output__price" id="calc-total-price">₹200</div>
+        <div class="calc-output__rate" id="calc-current-rate">Rate: ₹100/hour</div>
+        <div class="calc-output__cta">
+          <a href="booking.html" class="btn btn--primary" style="width: 100%;">Book This Slot</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       PLAYER RATINGS (TESTIMONIALS)
+       ========================================================================== -->
+  <section class="section-ratings" id="ratings">
+    <div class="about-header">
+      <h2 class="section-title">
+        Player <span class="section-title-accent">Ratings</span>
+      </h2>
+      <p class="about-desc">
+        Read real ratings and feedback from the ROX Gaming lounge community.
+      </p>
+    </div>
+
+    <div class="ratings-slider-wrapper">
+      <!-- Testimonial 1 -->
+      <div class="testimonial-slide active">
+        <div class="testimonial-stars">
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+        </div>
+        <p class="testimonial-quote">
+          "The pink neon cloud lighting and turf flooring create an incredible atmosphere. Hand down the best console setups in Choolaimedu. The DualSense controllers are completely clean."
+        </p>
+        <h4 class="testimonial-author">Prabhu Kumar</h4>
+        <span class="testimonial-role">Competitive Player</span>
+      </div>
+
+      <!-- Testimonial 2 -->
+      <div class="testimonial-slide">
+        <div class="testimonial-stars">
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+        </div>
+        <p class="testimonial-quote">
+          "Amazing pricing plans! Toggling between PS5 controllers makes it very affordable for groups of 4. We played FC 26 for 4 hours and paid only ₹320 total! Friendly administration."
+        </p>
+        <h4 class="testimonial-author">Dinesh Karthik</h4>
+        <span class="testimonial-role">FC 26 Squad Leader</span>
+      </div>
+
+      <!-- Testimonial 3 -->
+      <div class="testimonial-slide">
+        <div class="testimonial-stars">
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star-half-stroke"></i>
+        </div>
+        <p class="testimonial-quote">
+          "The zig-zag wall pattern looks spectacular in photos. We did a minor content shoot here and the lighting is perfect. Super cold AC units. Highly recommended gaming spot!"
+        </p>
+        <h4 class="testimonial-author">Shalini Swaminathan</h4>
+        <span class="testimonial-role">Vlogger & Streamer</span>
+      </div>
+    </div>
+
+    <!-- Testimonial Navs -->
+    <div class="ratings-nav">
+      <button class="ratings-nav-btn" onclick="shiftTestimonial(-1)" aria-label="Previous Testimonial">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+      <button class="ratings-nav-btn" onclick="shiftTestimonial(1)" aria-label="Next Testimonial">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       MAP & FIND US
+       ========================================================================== -->
+  <section class="section-map" id="find-us">
+    <div class="about-header">
+      <h2 class="section-title">
+        Locate <span class="section-title-accent">The Arena</span>
+      </h2>
+      <p class="about-desc">
+        We are conveniently located in Choolaimedu, Chennai. Visit us or reach out via call for instant slot bookings.
+      </p>
+    </div>
+
+    <div class="map-layout">
+      <!-- Map Frame wrapper -->
+      <div class="map-frame-container">
+        <iframe
+          src="https://maps.google.com/maps?q=ROX%20GAMING%20CENTRE,%20Choolaimedu,%20Chennai&t=&z=17&ie=UTF8&iwloc=&output=embed"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="ROX Gaming Hub Location Embed">
+        </iframe>
+      </div>
+
+      <!-- Info Cards list -->
+      <div class="contact-info-panel">
+        <div class="contact-card">
+          <div class="contact-icon-box"><i class="fa-solid fa-location-dot"></i></div>
+          <div class="contact-details">
+            <h4>Address</h4>
+            <p>ROX Gaming Centre, Choolaimedu, Chennai, Tamil Nadu 600094</p>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-icon-box"><i class="fa-solid fa-clock"></i></div>
+          <div class="contact-details">
+            <h4>Opening Hours</h4>
+            <p>9:00 AM — 10:00 PM Daily</p>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-icon-box"><i class="fa-solid fa-phone"></i></div>
+          <div class="contact-details">
+            <h4>Call Admin</h4>
+            <p>+91 94441 82275 / +91 86373 73116</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       HOVER FOOTER
+       ========================================================================== -->
+  <footer class="hover-footer" id="footer">
+    <div class="footer-content">
+      <div class="footer-grid">
+        <!-- Brand Column -->
+        <div class="footer-col footer-col--brand">
+          <div class="logo-container">
+            <div class="logo-circle">
+              <!-- Inline SVG Logo duplicate -->
+              <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="46" fill="none" stroke="#000000" stroke-width="4"/>
+                <path d="M28 80 C 28 78, 32 76, 40 76 L 60 76 C 68 76, 72 78, 72 80 L 72 84 L 28 84 Z" fill="#000000"/>
+                <path d="M34 76 L 66 76 L 62 70 L 38 70 Z" fill="#000000"/>
+                <path d="M42 70 L 58 70 L 58 66 L 42 66 Z M40 66 L 60 66 L 60 63 L 40 63 Z" fill="#000000"/>
+                <path d="M38 35 C 32 30, 26 40, 26 48 C 26 56, 30 63, 38 63 C 36 60, 35 56, 36 53 C 34 50, 31 46, 32 42 C 34 42, 36 44, 38 46 C 36 38, 38 36, 38 35 Z" fill="#000000"/>
+                <path d="M38 63 L 44 63 C 48 63, 50 60, 52 56 C 54 53, 52 48, 54 45 C 55 46, 56 46, 58 46 C 62 46, 64 42, 64 38 C 64 34, 60 34, 58 35 C 57 32, 54 28, 50 26 C 46 24, 44 26, 42 28 C 40 25, 38 23, 35 25 C 33 26, 34 30, 36 32 C 35 34, 36 36, 38 38 C 39 42, 42 45, 42 50 C 42 56, 38 60, 38 63 Z" fill="#000000"/>
+                <path d="M58 35 C 60 35, 62 38, 62 40 C 62 42, 58 42, 57 41 C 55 41, 54 39, 54 38 Z" fill="#000000"/>
+                <path d="M44 28 C 45 25, 48 25, 47 28 Z" fill="#000000"/>
+                <path d="M47 20 L 50 24 L 44 24 Z" fill="#000000"/>
+              </svg>
+            </div>
+            <div class="logo-text">
+              <span>ROX Gaming Centre</span>
+              <span class="logo-subtext">Premium Lounge</span>
+            </div>
+          </div>
+          <p>
+            Choolaimedu's elite gaming arena hosting professional tournaments, multiplayer squad lanes, and fully custom visual layouts. Built for players.
+          </p>
+        </div>
+
+        <!-- Col 2: Navigation Links -->
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul class="footer-links-list">
+            <li><a href="#hero">Home Base</a></li>
+            <li><a href="#about">The Lounge Theme</a></li>
+            <li><a href="#consoles">Console Arena</a></li>
+            <li><a href="#games">Games Catalog</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Portal Links -->
+        <div class="footer-col">
+          <h4>Reservation</h4>
+          <ul class="footer-links-list">
+            <li><a href="booking.html">Request Slot</a></li>
+            <li><a href="admin.html">Admin Dashboard</a></li>
+            <li><a href="#pricing">Session Estimator</a></li>
+            <li><a href="#find-us">Directions</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Reach Us -->
+        <div class="footer-col">
+          <h4>Reach Us</h4>
+          <ul class="footer-links-list">
+            <li class="footer-contact-item">
+              <i class="fa-solid fa-envelope footer-contact-icon"></i>
+              <span>admin@roxgaming.com</span>
+            </li>
+            <li class="footer-contact-item">
+              <i class="fa-solid fa-phone footer-contact-icon"></i>
+              <span>+91 94441 82275</span>
+            </li>
+            <li class="footer-contact-item">
+              <i class="fa-solid fa-location-dot footer-contact-icon"></i>
+              <span>Tamil Nadu, India</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <hr class="footer-divider">
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <p class="footer-copyright">
+          &copy; 2026 ROX Gaming Centre. All rights reserved. Designed for excellence.
+        </p>
+        <div class="footer-social-row">
+          <a href="https://www.instagram.com/" target="_blank" class="footer-social-btn" aria-label="Instagram Page">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+          <a href="#" class="footer-social-btn" aria-label="Facebook Page">
+            <i class="fa-brands fa-facebook-f"></i>
+          </a>
+          <a href="#" class="footer-social-btn" aria-label="YouTube Channel">
+            <i class="fa-brands fa-youtube"></i>
+          </a>
+          <a href="#" class="footer-social-btn" aria-label="Discord Server">
+            <i class="fa-brands fa-discord"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Giant Hover SVG Outline Signature -->
+      <div class="footer-large-text-wrapper">
+        <div class="footer-large-text">ROX GAMING</div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Script links -->
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Book a slot at ROX Gaming Centre. Choose your console (PS5, PS2, Xbox, VR), controllers, select a date and time, and confirm your reservation.">
+  <title>Reserve Slot | ROX Gaming Centre</title>
+  
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    /* Inline overrides specifically for forms if needed, but styling will be fully custom */
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-muted);
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      transition: var(--transition-fast);
+    }
+    
+    .btn-back:hover {
+      color: var(--color-hot-pink);
+      transform: translateX(-5px);
+    }
+    
+    /* Successful Modal Styles */
+    .success-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(10px);
+    }
+    
+    .success-modal {
+      background: var(--bg-card);
+      border: 2px solid var(--color-hot-pink);
+      padding: 3rem;
+      border-radius: 24px;
+      max-width: 500px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 0 30px var(--color-hot-pink);
+      transform: scale(0.9);
+      opacity: 0;
+      transition: var(--transition-smooth);
+    }
+    
+    .success-overlay.active {
+      display: flex;
+    }
+    
+    .success-overlay.active .success-modal {
+      transform: scale(1);
+      opacity: 1;
+    }
+    
+    .success-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: rgba(40, 167, 69, 0.15);
+      border: 2px solid #28a745;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      color: #28a745;
+      margin: 0 auto 1.5rem auto;
+      animation: bounce 1s ease infinite alternate;
+    }
+    
+    @keyframes bounce {
+      from { transform: translateY(0); }
+      to { transform: translateY(-8px); }
+    }
+    
+    .success-title {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+      color: var(--color-soft-pink);
+    }
+    
+    .success-code {
+      font-family: var(--font-display);
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      padding: 10px 20px;
+      border-radius: 8px;
+      display: inline-block;
+      margin: 1rem 0;
+      font-size: 1.2rem;
+      letter-spacing: 2px;
+      color: var(--color-hot-pink);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="app-header" style="position: absolute;">
+    <!-- Brand / Logo -->
+    <a href="index.html" class="logo-container">
+      <div class="logo-circle">
+        <!-- SVG Logo -->
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="46" fill="none" stroke="#000000" stroke-width="4"/>
+          <path d="M28 80 C 28 78, 32 76, 40 76 L 60 76 C 68 76, 72 78, 72 80 L 72 84 L 28 84 Z" fill="#000000"/>
+          <path d="M34 76 L 66 76 L 62 70 L 38 70 Z" fill="#000000"/>
+          <path d="M42 70 L 58 70 L 58 66 L 42 66 Z M40 66 L 60 66 L 60 63 L 40 63 Z" fill="#000000"/>
+          <path d="M38 35 C 32 30, 26 40, 26 48 C 26 56, 30 63, 38 63 C 36 60, 35 56, 36 53 C 34 50, 31 46, 32 42 C 34 42, 36 44, 38 46 C 36 38, 38 36, 38 35 Z" fill="#000000"/>
+          <path d="M38 63 L 44 63 C 48 63, 50 60, 52 56 C 54 53, 52 48, 54 45 C 55 46, 56 46, 58 46 C 62 46, 64 42, 64 38 C 64 34, 60 34, 58 35 C 57 32, 54 28, 50 26 C 46 24, 44 26, 42 28 C 40 25, 38 23, 35 25 C 33 26, 34 30, 36 32 C 35 34, 36 36, 38 38 C 39 42, 42 45, 42 50 C 42 56, 38 60, 38 63 Z" fill="#000000"/>
+          <path d="M58 35 C 60 35, 62 38, 62 40 C 62 42, 58 42, 57 41 C 55 41, 54 39, 54 38 Z" fill="#000000"/>
+          <path d="M44 28 C 45 25, 48 25, 47 28 Z" fill="#000000"/>
+          <path d="M47 20 L 50 24 L 44 24 Z" fill="#000000"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <span>ROX Gaming Centre</span>
+        <span class="logo-subtext">Premium Lounge</span>
+      </div>
+    </a>
+
+    <!-- Back Button -->
+    <a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i> Home</a>
+  </header>
+
+  <!-- Main Booking Area -->
+  <main class="booking-container">
+    <a href="index.html" class="btn-back">
+      <i class="fa-solid fa-arrow-left"></i> Back to Homepage
+    </a>
+
+    <div class="booking-header">
+      <h1 class="section-title">Book <span class="section-title-accent">Your Arena</span></h1>
+      <p class="about-desc">Secure your console and controllers. Booking slips are synchronized with our admin desk instantly.</p>
+    </div>
+
+    <!-- Booking Form -->
+    <form class="booking-form" id="booking-form" onsubmit="handleFormSubmission(event)">
+      
+      <!-- Customer Information -->
+      <div class="form-row">
+        <div class="form-group">
+          <label for="customer-name">Full Name</label>
+          <input type="text" class="form-control" id="customer-name" placeholder="Enter your name" required>
+        </div>
+        <div class="form-group">
+          <label for="customer-phone">Phone Number</label>
+          <input type="tel" class="form-control" id="customer-phone" placeholder="Enter mobile number" pattern="[6789][0-9]{9}" title="Please enter a valid 10-digit Indian mobile number" required>
+        </div>
+      </div>
+
+      <!-- Select Console Platform -->
+      <div class="form-group">
+        <label>Select Console / Arena Platform</label>
+        <div class="booking-console-grid">
+          <div class="console-select-card active" data-platform="ps5" onclick="setBookingPlatform('ps5')">
+            <span class="icon">🎮</span>
+            <span class="name">PlayStation 5</span>
+          </div>
+          <div class="console-select-card" data-platform="ps2" onclick="setBookingPlatform('ps2')">
+            <span class="icon">🎮</span>
+            <span class="name">PlayStation 2</span>
+          </div>
+          <div class="console-select-card" data-platform="xbox" onclick="setBookingPlatform('xbox')">
+            <span class="icon">💚</span>
+            <span class="name">Xbox Series X</span>
+          </div>
+          <div class="console-select-card" data-platform="vr" onclick="setBookingPlatform('vr')">
+            <span class="icon">🕶️</span>
+            <span class="name">VR Arena</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Select Controllers Count -->
+      <div class="form-group">
+        <label>Select Number of Controllers</label>
+        <div class="calc-controllers-select">
+          <button type="button" class="controller-btn" id="ctrl-btn-1" onclick="setBookingControllers(1)">1 Player</button>
+          <button type="button" class="controller-btn active" id="ctrl-btn-2" onclick="setBookingControllers(2)">2 Players</button>
+          <button type="button" class="controller-btn" id="ctrl-btn-3" onclick="setBookingControllers(3)">3 Players</button>
+          <button type="button" class="controller-btn" id="ctrl-btn-4" onclick="setBookingControllers(4)">4 Players</button>
+        </div>
+      </div>
+
+      <!-- Date and Time Picker -->
+      <div class="form-row">
+        <div class="form-group">
+          <label for="booking-date">Choose Date</label>
+          <input type="date" class="form-control" id="booking-date" required>
+        </div>
+        <div class="form-group">
+          <label for="booking-time">Start Time</label>
+          <select class="form-control" id="booking-time" required>
+            <option value="">Select slot start hour</option>
+            <option value="09:00">09:00 AM</option>
+            <option value="10:00">10:00 AM</option>
+            <option value="11:00">11:00 AM</option>
+            <option value="12:00">12:00 PM</option>
+            <option value="13:00">01:00 PM</option>
+            <option value="14:00">02:00 PM</option>
+            <option value="15:00">03:00 PM</option>
+            <option value="16:00">04:00 PM</option>
+            <option value="17:00">05:00 PM</option>
+            <option value="18:00">06:00 PM</option>
+            <option value="19:00">07:00 PM</option>
+            <option value="20:00">08:00 PM</option>
+            <option value="21:00">09:00 PM</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Duration Selection -->
+      <div class="form-group">
+        <label for="booking-duration">
+          <span>Session Duration</span>
+          <span id="booking-duration-label" style="color: var(--color-hot-pink); font-weight: 700;">2 Hours</span>
+        </label>
+        <div class="calc-range-wrapper">
+          <input type="range" class="calc-range" id="booking-duration" min="1" max="3" step="0.5" value="2" oninput="updateBookingSummary()">
+        </div>
+      </div>
+
+      <!-- Dynamic Bill Breakdown Panel -->
+      <div class="booking-summary-box">
+        <h4 class="summary-heading">Billing Estimate</h4>
+        <div class="summary-list">
+          <div class="summary-item">
+            <span>Platform selected:</span>
+            <span id="summary-platform">PlayStation 5</span>
+          </div>
+          <div class="summary-item">
+            <span>Controllers / Players:</span>
+            <span id="summary-controllers">2 Controllers</span>
+          </div>
+          <div class="summary-item">
+            <span>Hourly Rate:</span>
+            <span id="summary-rate">₹100/hour</span>
+          </div>
+          <div class="summary-item">
+            <span>Duration:</span>
+            <span id="summary-hours">2 Hours</span>
+          </div>
+          <div class="summary-item summary-total">
+            <span>Estimated Bill:</span>
+            <span class="price" id="summary-total-price">₹200</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Submit Reservation -->
+      <button type="submit" class="btn btn--primary" style="width: 100%;">
+        <i class="fa-solid fa-ticket"></i> Confirm Slot Booking
+      </button>
+
+    </form>
+  </main>
+
+  <!-- ==========================================================================
+       SUCCESS NOTIFICATION MODAL
+       ========================================================================== -->
+  <div class="success-overlay" id="success-overlay">
+    <div class="success-modal">
+      <div class="success-icon"><i class="fa-solid fa-check"></i></div>
+      <h2 class="success-title">Slot Reserved!</h2>
+      <p>Your booking has been registered successfully. Present the following Booking Reference ID at our reception counter:</p>
+      <div class="success-code" id="success-id-text">#ROX-5092</div>
+      <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 2rem;">
+        Reservation will be held for exactly 15 minutes past your chosen start time. Please call administrative help if delayed.
+      </p>
+      <button class="btn btn--primary" onclick="closeSuccessModal()" style="width: 100%;">Return to Home</button>
+    </div>
+  </div>
+
+  <script src="booking.js"></script>
+</body>
+</html>

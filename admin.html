@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ROX Gaming Centre administrative dashboard. Search, approve, complete, or cancel bookings, and review revenue statistics.">
+  <title>Admin Dashboard | ROX Gaming Centre</title>
+  
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="app-header" style="position: absolute;">
+    <!-- Brand / Logo -->
+    <a href="index.html" class="logo-container">
+      <div class="logo-circle">
+        <!-- SVG Logo -->
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="46" fill="none" stroke="#000000" stroke-width="4"/>
+          <path d="M28 80 C 28 78, 32 76, 40 76 L 60 76 C 68 76, 72 78, 72 80 L 72 84 L 28 84 Z" fill="#000000"/>
+          <path d="M34 76 L 66 76 L 62 70 L 38 70 Z" fill="#000000"/>
+          <path d="M42 70 L 58 70 L 58 66 L 42 66 Z M40 66 L 60 66 L 60 63 L 40 63 Z" fill="#000000"/>
+          <path d="M38 35 C 32 30, 26 40, 26 48 C 26 56, 30 63, 38 63 C 36 60, 35 56, 36 53 C 34 50, 31 46, 32 42 C 34 42, 36 44, 38 46 C 36 38, 38 36, 38 35 Z" fill="#000000"/>
+          <path d="M38 63 L 44 63 C 48 63, 50 60, 52 56 C 54 53, 52 48, 54 45 C 55 46, 56 46, 58 46 C 62 46, 64 42, 64 38 C 64 34, 60 34, 58 35 C 57 32, 54 28, 50 26 C 46 24, 44 26, 42 28 C 40 25, 38 23, 35 25 C 33 26, 34 30, 36 32 C 35 34, 36 36, 38 38 C 39 42, 42 45, 42 50 C 42 56, 38 60, 38 63 Z" fill="#000000"/>
+          <path d="M58 35 C 60 35, 62 38, 62 40 C 62 42, 58 42, 57 41 C 55 41, 54 39, 54 38 Z" fill="#000000"/>
+          <path d="M44 28 C 45 25, 48 25, 47 28 Z" fill="#000000"/>
+          <path d="M47 20 L 50 24 L 44 24 Z" fill="#000000"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <span>ROX Gaming Centre</span>
+        <span class="logo-subtext">Premium Lounge</span>
+      </div>
+    </a>
+
+    <!-- Home Link -->
+    <a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i> Home</a>
+  </header>
+
+  <!-- Admin Content Container -->
+  <main class="admin-container">
+    <div class="admin-header-row">
+      <div>
+        <h1 class="section-title">Admin <span class="section-title-accent">Dashboard</span></h1>
+        <p class="about-desc">Manage reservations, verify overlaps, update statuses, and monitor hub revenues.</p>
+      </div>
+      
+      <!-- Database Management actions -->
+      <div>
+        <button class="btn btn--secondary" onclick="seedMockData()" style="padding: 10px 20px; font-size: 0.8rem;">
+          <i class="fa-solid fa-database"></i> Seed Mock Data
+        </button>
+        <button class="btn btn--secondary" onclick="clearDatabase()" style="padding: 10px 20px; font-size: 0.8rem; border-color: #dc3545; color: #dc3545; margin-left: 10px;">
+          <i class="fa-solid fa-trash-can"></i> Clear All
+        </button>
+      </div>
+    </div>
+
+    <!-- Stats Widgets row -->
+    <div class="admin-stats-grid">
+      <!-- Widget 1: Revenue -->
+      <div class="stat-widget">
+        <div class="stat-widget-icon"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+        <div class="stat-widget-info">
+          <div class="label">Total Revenue</div>
+          <div class="value" id="stats-revenue">₹0</div>
+        </div>
+      </div>
+
+      <!-- Widget 2: Active bookings -->
+      <div class="stat-widget">
+        <div class="stat-widget-icon"><i class="fa-solid fa-ticket"></i></div>
+        <div class="stat-widget-info">
+          <div class="label">Approved Slots</div>
+          <div class="value" id="stats-approved">0</div>
+        </div>
+      </div>
+
+      <!-- Widget 3: Pending review -->
+      <div class="stat-widget">
+        <div class="stat-widget-icon"><i class="fa-solid fa-hourglass-half"></i></div>
+        <div class="stat-widget-info">
+          <div class="label">Pending Slots</div>
+          <div class="value" id="stats-pending">0</div>
+        </div>
+      </div>
+
+      <!-- Widget 4: Cancelled counter -->
+      <div class="stat-widget">
+        <div class="stat-widget-icon"><i class="fa-solid fa-ban"></i></div>
+        <div class="stat-widget-info">
+          <div class="label">Cancelled Slots</div>
+          <div class="value" id="stats-cancelled">0</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bookings Table Card -->
+    <div class="admin-table-card">
+      <div class="admin-table-header">
+        <!-- Search and filters -->
+        <div class="admin-search-wrapper">
+          <div class="search-box" style="max-width: none;">
+            <i class="fa-solid fa-magnifying-glass" style="color: var(--color-soft-pink);"></i>
+            <input type="text" class="search-input" id="admin-search" placeholder="Search by name, phone or ID..." onkeyup="loadBookings()">
+          </div>
+        </div>
+        
+        <!-- Status Filter Tabs -->
+        <div class="filter-tabs" id="admin-status-tabs">
+          <button class="filter-tab active" data-filter="all" onclick="setAdminFilter('all')">All</button>
+          <button class="filter-tab" data-filter="pending" onclick="setAdminFilter('pending')">Pending</button>
+          <button class="filter-tab" data-filter="approved" onclick="setAdminFilter('approved')">Approved</button>
+          <button class="filter-tab" data-filter="completed" onclick="setAdminFilter('completed')">Completed</button>
+          <button class="filter-tab" data-filter="cancelled" onclick="setAdminFilter('cancelled')">Cancelled</button>
+        </div>
+      </div>
+
+      <!-- Table Wrapper for responsiveness -->
+      <div class="admin-table-wrapper">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Customer</th>
+              <th>Phone</th>
+              <th>Setup Details</th>
+              <th>Schedule</th>
+              <th>Estimated Bill</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="admin-table-body">
+            <!-- Loading indicator or slots row will populate dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>
